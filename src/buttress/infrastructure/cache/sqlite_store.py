@@ -17,7 +17,7 @@ from buttress.infrastructure.cache.models import CachedFileAnalysis
 class SqliteCacheStore:
     """Robust SQLite persistent store for file AST metadata and graph snapshots."""
 
-    SCHEMA_VERSION = "2"
+    SCHEMA_VERSION = "3"  # Relative dynamic imports now preserve their explicit package.
 
     def __init__(self, db_path: Path) -> None:
         self.db_path = db_path

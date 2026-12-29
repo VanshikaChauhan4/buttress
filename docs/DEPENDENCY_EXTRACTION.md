@@ -83,6 +83,7 @@ When `CacheManager` is enabled:
 
 1. **Relative Imports (`_resolve_relative_import`):**
    - Counts leading dots in `statement.target_module` and computes the anchor from `source_module` and whether that module is a package (including `__init__.py` / `__init__.pyi` modules).
+   - Relative `importlib.import_module()` calls use their literal `package` argument as the anchor, not the caller. Missing or non-literal package arguments are recorded as unresolved dynamic sites.
    - If the relative-import level would escape past the top-level package boundary, `_resolve_relative_import()` raises `InvalidRelativeImportError`; it does not return an unresolved target for that case.
 2. **Absolute Imports (`_resolve_absolute_import`):**
    - Checks `is_project_module()` against discovered module names and their synthesized ancestor package names; it does not infer arbitrary undiscovered descendants.
