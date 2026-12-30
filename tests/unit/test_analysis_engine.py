@@ -566,6 +566,10 @@ class TestImportResolver:
             ("caller.nested", 'importlib.import_module(".helper", package=__package__)', "<dynamic>"),
             ("script", 'importlib.import_module(".helper")', "<dynamic>"),
             ("script", 'importlib.import_module(".helper", None)', "<dynamic>"),
+            ("script", 'importlib.import_module(".helper", package="")', "<dynamic>"),
+            ("script", 'importlib.import_module(".helper", package="   ")', "<dynamic>"),
+            ("script", 'importlib.import_module(".helper", package="mypkg.")', "<dynamic>"),
+            ("script", 'importlib.import_module(".helper", package=".mypkg")', "<dynamic>"),
         ],
     )
     def test_dynamic_import_package_resolution(self, source: str, call: str, expected: str) -> None:

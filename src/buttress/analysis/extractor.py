@@ -220,7 +220,7 @@ class ImportExtractorVisitor(ast.NodeVisitor):
                     if (
                         isinstance(package_arg, ast.Constant)
                         and isinstance(package_arg.value, str)
-                        and package_arg.value
+                        and all(part.isidentifier() for part in package_arg.value.split("."))
                     ):
                         dynamic_package = package_arg.value
                     else:
